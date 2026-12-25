@@ -64,14 +64,13 @@ def text(s, x, y, size, fill=WHITE, weight="r", anchor="start", extra=""):
     return f'<g transform="translate({n(x)} {n(y)}) scale({k:.5f} {-k:.5f})" fill="{fill}" {extra}>{glyphs}</g>'
 
 
-def sheet(w, h, title, desc, css, body, ground=True):
-    back = f'<rect width="{w}" height="{h}" rx="10" fill="{BLUE}"/><rect width="{w}" height="{h}" rx="10" fill="url(#g)"/>' if ground else ""
+def sheet(w, h, title, desc, css, body):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d">
 <title id="t">{title}</title><desc id="d">{desc}</desc>
 <style>{css}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.pen{{display:none}}}}</style>
 <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern></defs>
-{back}
+<rect width="{w}" height="{h}" rx="10" fill="{BLUE}"/><rect width="{w}" height="{h}" rx="10" fill="url(#g)"/>
 {body}
 </svg>'''
 
@@ -185,17 +184,12 @@ def hero():
                  "exploded view of the work: process, ERP and software. CaniasERP 3 years, SAP 1 year, 3 go-lives, 20+ projects. Master's degree in Software Engineering.", "".join(css), body)
 
 
-# ---------- 2. activity and languages, on a transparent ground ----------
-THEMES = {
-    "light": dict(ink="#1f2328", soft="#59636e", mark="#1d4fc4", rule="#1f2328"),
-    "dark": dict(ink="#f0f6fc", soft="#9da7b1", mark="#ffd23f", rule="#f0f6fc"),
-}
-
-
-def activity(data, theme):
-    c = THEMES[theme]
-    ink, soft, mark, rule = c["ink"], c["soft"], c["mark"], c["rule"]
-    W, H = 880, 292
+# ---------- 2. activity and languages ----------
+# Drawn on its own ground: GitHub's theme and the visitor's system theme can differ,
+# so a transparent image cannot know which colour it will sit on.
+def activity(data):
+    ink, soft, mark, rule = WHITE, SOFT, PEN, WHITE
+    W, H = 964, 368
     days = [(dt.date.fromisoformat(d), k) for d, k in data["days"]]
     total, priv, end = data["total"], data["private"], days[-1][0]
 
@@ -220,7 +214,7 @@ def activity(data, theme):
                      for i, d in enumerate(months) if i % 2 == 0 and X(d) + 25 <= x1 + 8)
     left = (text("Last 12 months", 0, 24, 18, ink, "b")
             + text(f"{total} contributions, {priv} of them private", 0, 50, 14, soft) + grid
-            + f'<path class="ar" d="{line}V{y1}H{x0}Z" fill="{mark}" fill-opacity=".12"/>'
+            + f'<path class="ar" d="{line}V{y1}H{x0}Z" fill="#fff" fill-opacity=".1"/>'
             + f'<path class="ln" pathLength="1" d="{line}" fill="none" stroke="{mark}" stroke-width="2.5" stroke-linejoin="round"/>'
             + f'<g class="end"><circle class="pl" cx="{x1}" cy="{n(Y(run))}" r="5" fill="{mark}"/><circle cx="{x1}" cy="{n(Y(run))}" r="5" fill="{mark}"/></g>'
             + labels)
@@ -246,13 +240,13 @@ def activity(data, theme):
            f".b{{transform-origin:{bx}px 0;animation:g .9s cubic-bezier(.2,.8,.2,1) backwards}}@keyframes g{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}")
     return sheet(W, H, "GitHub activity and private code by language",
                  f"{total} contributions in the last 12 months, {priv} in private repositories. Lines of private code: "
-                 + ", ".join(f"{k} {v:,}" for k, v in rows) + ".", css, left + right + foot, ground=False)
+                 + ", ".join(f"{k} {v:,}" for k, v in rows) + ".", css, f'<g transform="translate(46 40)">{left + right + foot}</g>')
 
 
 if __name__ == "__main__":
     if "--fetch" in sys.argv:
         fetch()
     d = json.loads(DATA.read_text("utf8"))
-    for name, svg in (("hero", hero()), ("activity-light", activity(d, "light")), ("activity-dark", activity(d, "dark"))):
+    for name, svg in (("hero", hero()), ("github-activity", activity(d))):
         (OUT / f"{name}.svg").write_text(svg, "utf8", newline="\n")
         print(name, len(svg) // 1024, "KB")

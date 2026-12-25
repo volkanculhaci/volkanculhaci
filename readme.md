@@ -26,10 +26,7 @@ The code is private, but I'm happy to walk you through any of it.
 
 ## Activity
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="Running total of my GitHub contributions over the last 12 months, private repositories included, and lines of private code by language. TypeScript is the largest, followed by SQL.">
-</picture>
+<img src="assets/github-activity.svg" width="100%" alt="Running total of my GitHub contributions over the last 12 months, private repositories included, and lines of private code by language. TypeScript is the largest, followed by SQL.">
 
 ## Get in touch
 
