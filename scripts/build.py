@@ -64,13 +64,14 @@ def text(s, x, y, size, fill=WHITE, weight="r", anchor="start", extra=""):
     return f'<g transform="translate({n(x)} {n(y)}) scale({k:.5f} {-k:.5f})" fill="{fill}" {extra}>{glyphs}</g>'
 
 
-def sheet(w, h, title, desc, css, body):
+def sheet(w, h, title, desc, css, body, ground=True):
+    back = f'<rect width="{w}" height="{h}" rx="10" fill="{BLUE}"/><rect width="{w}" height="{h}" rx="10" fill="url(#g)"/>' if ground else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d">
 <title id="t">{title}</title><desc id="d">{desc}</desc>
 <style>{css}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.pen{{display:none}}}}</style>
 <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern></defs>
-<rect width="{w}" height="{h}" rx="10" fill="{BLUE}"/><rect width="{w}" height="{h}" rx="10" fill="url(#g)"/>
+{back}
 {body}
 </svg>'''
 
@@ -136,10 +137,10 @@ def hero():
     guides = "".join(f'<path d="M30 {y}H560" stroke="{SOFT}" stroke-opacity=".38" stroke-dasharray="2 6"/>'
                      for y in (54, 144, 178, 268))
 
-    # exploded view of an application
+    # exploded view of the job: process on top, ERP in the middle, custom software below
     cx, S = 716, 146
     ux, uy = .866, .5
-    plates = [(100, "Interface", "React, Next.js"), (192, "Server", ".NET, Supabase"), (284, "Data", "PostgreSQL")]
+    plates = [(100, "Process", "how work runs"), (192, "ERP", "Canias, SAP"), (284, "Software", ".NET, React")]
     stack = ""
     for i in (2, 1, 0):
         y, a, b = plates[i]
@@ -163,15 +164,15 @@ def hero():
                ".dn{animation:dn 2.2s linear infinite}.up{animation:dn 2.2s linear infinite reverse}"
                "@keyframes dn{from{transform:translateY(0)}to{transform:translateY(48px)}}")
 
-    cells = [("Background", "Industrial engineer", 0), ("Also builds", "Web and mobile apps", 270),
-             ("Based in", "Türkiye", 540), ("On GitHub", "Since 2020", 680)]
+    cells = [("CaniasERP", "3 years", 0), ("SAP", "1 year", 250),
+             ("Go-lives", "3", 440), ("Projects", "20+", 640)]
     y0 = 376
     block = f'<path d="M0 {y0}H{W}V430a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" fill="{DEEP}"/><path d="M0 {y0}H{W}" stroke="#fff" stroke-opacity=".5"/>'
     for a, b, x in cells:
         if x:
             block += f'<path d="M{x} {y0}V{H}" stroke="#fff" stroke-opacity=".28"/>'
         px = x + (46 if not x else 18)
-        block += text(a, px, y0 + 25, 13, SOFT) + text(b, px, y0 + 47, 16, WHITE, "b")
+        block += text(a, px, y0 + 24, 14, SOFT) + text(b, px, y0 + 50, 22, WHITE, "b")
 
     body = (guides + stack
             + f'<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">{"".join(ink)}</g>'
@@ -180,98 +181,77 @@ def hero():
             + f'<g class="pen"><circle r="15" fill="{PEN}" fill-opacity=".25"/><circle r="7" fill="{PEN}"/></g>')
     return sheet(W, H, "Volkan Çulhacı",
                  "Senior ERP Consultant, industrial engineer and software developer in Türkiye. A pen draws the name next to an "
-                 "exploded view of an application: interface, server and data.", "".join(css), body)
+                 "exploded view of the work: process, ERP and software. CaniasERP 3 years, SAP 1 year, 3 go-lives, 20+ projects.", "".join(css), body)
 
 
-# ---------- 2. activity ----------
-def activity(data):
-    W, H = 880, 400
-    days = [(dt.date.fromisoformat(d), c) for d, c in data["days"]]
-    total, priv = data["total"], data["private"]
-    x0, x1, y0, y1 = 306, 822, 84, 282
-    first, span = days[0][0], (days[-1][0] - days[0][0]).days
+# ---------- 2. activity and languages, on a transparent ground ----------
+THEMES = {
+    "light": dict(ink="#1f2328", soft="#59636e", mark="#1d4fc4", rule="#1f2328"),
+    "dark": dict(ink="#f0f6fc", soft="#9da7b1", mark="#ffd23f", rule="#f0f6fc"),
+}
+
+
+def activity(data, theme):
+    c = THEMES[theme]
+    ink, soft, mark, rule = c["ink"], c["soft"], c["mark"], c["rule"]
+    W, H = 880, 292
+    days = [(dt.date.fromisoformat(d), k) for d, k in data["days"]]
+    total, priv, end = data["total"], data["private"], days[-1][0]
+
+    # left: running total
+    x0, x1, y0, y1 = 36, 412, 84, 232
+    first, span = days[0][0], (end - days[0][0]).days
     X = lambda d: x0 + (d - first).days / span * (x1 - x0)
     Y = lambda v: y1 - v / max(total, 1) * (y1 - y0)
     run, line = 0, f"M{x0} {y1}"
-    ticks = ""
-    for d, c in days:
-        if c:
-            line += f"H{n(X(d))}"
-            run += c
-            line += f"V{n(Y(run))}"
-            t = .5 + (X(d) - x0) / (x1 - x0) * 2.6
-            ticks += f'<path class="tk" style="animation-delay:{n(t)}s" d="M{n(X(d))} {y1 + 7}v11"/>'
+    for d, k in days:
+        if k:
+            run += k
+            line += f"H{n(X(d))}V{n(Y(run))}"
     line += f"H{x1}"
-    months, m = {}, ""
-    for d, c in days:
-        months.setdefault((d.year, d.month), [d, d, 0])
-        months[d.year, d.month][1] = d
-        months[d.year, d.month][2] += c
-    for (yy, mm), (a, b, c) in months.items():
-        mid = (X(a) + X(b)) / 2
-        if X(b) - X(a) < 30:      # a part month at either edge: nudge its label outwards
-            mid = x0 - 6 if a == first else x1 + 8
-        m += text(calendar.month_abbr[mm], mid, y1 + 40, 14, SOFT, anchor="middle")
-        m += text(str(c) if c else "·", mid, y1 + 61, 15, WHITE if c else SOFT, "b" if c else "r", "middle")
     grid = ""
-    step = next(s for s in (10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000) if total / s <= 5)
+    step = next(s for s in (10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000) if total / s <= 4.5)
     for v in range(0, total + 1, step):
-        grid += f'<path d="M{x0} {n(Y(v))}H{x1}" stroke="#fff" stroke-opacity="{.5 if v == 0 else .14}"/>'
-        grid += text(str(v), x0 - 10, Y(v) + 5, 13, SOFT, anchor="end")
-    active = sum(c > 0 for _, c in days)
-    share = priv / max(total, 1)
-    bw = 190
-    meter = (f'<rect x="46" y="222" width="{n(bw * share - 1)}" height="12" rx="3" fill="{PEN}"/>'
-             f'<rect x="{n(46 + bw * share + 1)}" y="222" width="{n(max(bw * (1 - share) - 1, 0))}" height="12" rx="2" fill="#fff"/>'
-             f'<rect x="46" y="253" width="11" height="11" rx="2" fill="{PEN}"/>' + text(f"{priv} private", 66, 264, 16)
-             + '<rect x="46" y="279" width="11" height="11" rx="2" fill="#fff"/>' + text(f"{total - priv} public", 66, 290, 16))
-    css = (".ln{stroke-dasharray:1 1;animation:draw 2.6s linear .5s backwards}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
-           ".ar{animation:in 1s 2.9s backwards}.tk{animation:in .3s backwards}@keyframes in{from{opacity:0}to{opacity:1}}"
-           ".end{animation:in .3s 3.1s backwards}.pl{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out 3.2s infinite}"
-           "@keyframes pl{from{transform:scale(1);opacity:.7}to{transform:scale(4);opacity:0}}")
-    end = days[-1][0]
-    body = (text("A year of work, private repositories included", 46, 48, 20, WHITE, "b")
-            + text(str(total), 40, 172, 92, WHITE, "b") + text("contributions", 46, 202, 17, SOFT) + meter
-            + text(f"{active} active days", 46, 343, 15, SOFT)
-            + grid + f'<path class="ar" d="{line}V{y1}H{x0}Z" fill="#fff" fill-opacity=".1"/>'
-            + f'<path class="ln" pathLength="1" d="{line}" fill="none" stroke="{PEN}" stroke-width="3" stroke-linejoin="round"/>'
-            + f'<g stroke="{PEN}" stroke-width="2" stroke-linecap="round">{ticks}</g>'
-            + f'<g class="end"><circle class="pl" cx="{x1}" cy="{n(Y(run))}" r="6" fill="{PEN}"/><circle cx="{x1}" cy="{n(Y(run))}" r="6" fill="{PEN}" stroke="{BLUE}" stroke-width="2"/></g>'
-            + m + text(f"Line: running total. Below: contributions per month. Updated {end.day} {calendar.month_abbr[end.month]} {end.year}.", 46, 380, 13, SOFT))
-    return sheet(W, H, f"{total} contributions in the last 12 months",
-                 f"{priv} in private repositories and {total - priv} in public ones, on {active} active days. Running total by day.", css, body)
+        grid += f'<path d="M{x0} {n(Y(v))}H{x1}" stroke="{rule}" stroke-opacity="{.45 if v == 0 else .14}"/>'
+        grid += text(str(v), x0 - 8, Y(v) + 5, 13, soft, anchor="end")
+    months = [d for d, _ in days if d.day == 1]
+    labels = "".join(text(calendar.month_abbr[d.month], X(d), y1 + 22, 13, soft)
+                     for i, d in enumerate(months) if i % 2 == 0 and X(d) + 25 <= x1 + 8)
+    left = (text("Last 12 months", 0, 24, 18, ink, "b")
+            + text(f"{total} contributions, {priv} of them private", 0, 50, 14, soft) + grid
+            + f'<path class="ar" d="{line}V{y1}H{x0}Z" fill="{mark}" fill-opacity=".12"/>'
+            + f'<path class="ln" pathLength="1" d="{line}" fill="none" stroke="{mark}" stroke-width="2.5" stroke-linejoin="round"/>'
+            + f'<g class="end"><circle class="pl" cx="{x1}" cy="{n(Y(run))}" r="5" fill="{mark}"/><circle cx="{x1}" cy="{n(Y(run))}" r="5" fill="{mark}"/></g>'
+            + labels)
 
-
-# ---------- 3. private code ----------
-def private_code(data):
+    # right: private code by language
     p = data["private_code"]
-    rows = sorted(p["lines"].items(), key=lambda r: -r[1])
-    W, x0, xmax, top, rh = 880, 206, 742, 112, 38
-    H = top + rh * len(rows) + 34
-    peak = rows[0][1]
-    body = (text("Inside the private repositories", 46, 48, 20, WHITE, "b")
-            + text(f"{sum(p['lines'].values()):,} lines of code across {p['repos']} projects, by language", 46, 76, 15, SOFT)
-            + f'<path d="M{x0} {top - 8}V{H - 30}" stroke="#fff" stroke-opacity=".5"/>')
+    rows = sorted(p["lines"].items(), key=lambda q: -q[1])
+    rows = rows[:6] + [("Other", sum(v for _, v in rows[6:]))]
+    bx, bmax, bars = 618, 812, ""
     for i, (lang, v) in enumerate(rows):
-        y, w, t = top + i * rh, max((xmax - x0) * v / peak, 3), .3 + i * .14
-        r = min(4, w / 2)
-        bar = f"M{x0} {y}h{n(w - r)}a{n(r)} {n(r)} 0 0 1 {n(r)} {n(r)}v{n(20 - 2 * r)}a{n(r)} {n(r)} 0 0 1 {n(-r)} {n(r)}H{x0}Z"
-        body += (text(lang, x0 - 14, y + 16, 16, WHITE, anchor="end")
-                 + f'<clipPath id="c{i}"><path d="{bar}"/></clipPath>'
-                 + f'<g class="b" style="animation-delay:{n(t)}s"><path d="{bar}" fill="{PEN}"/>'
-                 + (f'<g clip-path="url(#c{i})"><path class="gl" style="animation-delay:{n(2.4 + i * .12)}s" d="M{x0 - 70} {y}h34l-14 20h-34Z" fill="#fff" fill-opacity=".6"/></g>' if w > 60 else "")
-                 + "</g>" + text(f"{v:,}", x0 + w + 10, y + 16, 15, WHITE, "b", extra=f'class="v" style="animation-delay:{n(t + .7)}s"'))
-    css = (f".b{{transform-origin:{x0}px 0;animation:g .9s cubic-bezier(.2,.8,.2,1) backwards}}@keyframes g{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}"
-           ".v{animation:in .4s backwards}@keyframes in{from{opacity:0}to{opacity:1}}"
-           ".gl{animation:gl 7s ease-in-out infinite}@keyframes gl{0%{transform:translateX(0)}22%,100%{transform:translateX(660px)}}")
-    return sheet(W, H, "Private code by language",
-                 "Lines of code in private repositories: " + ", ".join(f"{k} {v:,}" for k, v in rows) + ".", css, body)
+        y, w, t = 80 + i * 26, max((bmax - bx) * v / rows[0][1], 3), .4 + i * .12
+        k = min(4, w / 2)
+        bars += (text(lang, bx - 10, y + 12, 14, ink, anchor="end")
+                 + f'<path class="b" style="animation-delay:{n(t)}s" fill="{mark}" d="M{bx} {y}h{n(w - k)}a{n(k)} {n(k)} 0 0 1 {n(k)} {n(k)}v{n(15 - 2 * k)}a{n(k)} {n(k)} 0 0 1 {n(-k)} {n(k)}H{bx}Z"/>'
+                 + text(f"{v:,}", bx + w + 8, y + 12, 14, ink, "b", extra=f'class="v" style="animation-delay:{n(t + .6)}s"'))
+    right = (text("Private code by language", 478, 24, 18, ink, "b")
+             + text(f"{sum(p['lines'].values()):,} lines across {p['repos']} projects", 478, 50, 14, soft) + bars)
+    foot = text(f"Updated {end.day} {calendar.month_abbr[end.month]} {end.year}", 0, 284, 13, soft)
+
+    css = (".ln{stroke-dasharray:1 1;animation:draw 2.2s linear .4s backwards}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
+           "@keyframes in{from{opacity:0}to{opacity:1}}.ar{animation:in 1s 2.4s backwards}.end{animation:in .3s 2.6s backwards}.v{animation:in .4s backwards}"
+           ".pl{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out 2.8s infinite}@keyframes pl{from{transform:scale(1);opacity:.6}to{transform:scale(3.4);opacity:0}}"
+           f".b{{transform-origin:{bx}px 0;animation:g .9s cubic-bezier(.2,.8,.2,1) backwards}}@keyframes g{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}")
+    return sheet(W, H, "GitHub activity and private code by language",
+                 f"{total} contributions in the last 12 months, {priv} in private repositories. Lines of private code: "
+                 + ", ".join(f"{k} {v:,}" for k, v in rows) + ".", css, left + right + foot, ground=False)
 
 
 if __name__ == "__main__":
     if "--fetch" in sys.argv:
         fetch()
     d = json.loads(DATA.read_text("utf8"))
-    for name, svg in (("hero", hero()), ("activity", activity(d)), ("private-code", private_code(d))):
+    for name, svg in (("hero", hero()), ("activity-light", activity(d, "light")), ("activity-dark", activity(d, "dark"))):
         (OUT / f"{name}.svg").write_text(svg, "utf8", newline="\n")
         print(name, len(svg) // 1024, "KB")

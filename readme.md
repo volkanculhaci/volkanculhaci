@@ -1,27 +1,35 @@
-<img src="assets/hero.svg" width="100%" alt="Volkan Çulhacı, Senior ERP Consultant, industrial engineer and software developer in Türkiye. A pen draws the name beside an exploded view of an application: interface, server and data.">
+<img src="assets/hero.svg" width="100%" alt="Volkan Çulhacı, Senior ERP Consultant. CaniasERP 3 years, SAP 1 year, 3 go-lives, 20+ projects.">
 
-I'm a **Senior ERP Consultant** and industrial engineer. I also write software for the way companies actually work: field teams, stock, orders, project planning. Most of that code lives in private repositories, so here is what they add up to.
+I'm a **Senior ERP Consultant** and industrial engineer in Türkiye. I work with manufacturers on CaniasERP and SAP, and I build web and mobile software for the way companies actually run.
 
-<img src="assets/activity.svg" width="100%" alt="Running total of my GitHub contributions over the last 12 months, private repositories included.">
+## ERP experience
 
-<img src="assets/private-code.svg" width="100%" alt="Lines of code in my private repositories by language. TypeScript is the largest, followed by SQL and Kotlin.">
+- **CaniasERP, 3 years** and **SAP, 1 year**
+- **20+ projects**, 3 of them taken through go-live
+- **Industries:** defence, hydraulic cylinder manufacturing, automotive
 
-## What I've been building in private
-
-| Project | What it does | Built with |
-| :-- | :-- | :-- |
-| **ERP go-live planner** | Gantt planning that reschedules itself around working hours and holidays, synced live between users | JavaScript, Supabase Realtime |
-| **Field operations platform** | Patrol tracking, site inspections, HR and recruitment for security companies, with a web panel and an Android app | Next.js, TypeScript, PostgreSQL, Supabase, Kotlin |
-| **Online store and back office** | Storefront, orders, stock movements, returns and card payments | Next.js, TypeScript, PostgreSQL, iyzico |
-| **Habit and focus app** | Habit tracking, to-dos and a Pomodoro timer for iOS and Android | React Native, Expo, Firebase |
+## Software I've built
 
 The code is private, but I'm happy to walk you through any of it.
 
-## Open to read
+**ERP go-live planner.** A go-live plan usually lives in a spreadsheet that goes stale the first time a task slips. This one reschedules every following step around working hours and holidays, and everyone sees the change live.
+<br><sub>JavaScript · Supabase Realtime · PostgreSQL</sub>
 
-- [discounts-web-scraper](https://github.com/volkanculhaci/discounts-web-scraper): finds discounts across several shops and sends them to a Telegram channel. Python, MongoDB.
-- [.Net_Core_MVC6_E-Commerce](https://github.com/volkanculhaci/.Net_Core_MVC6_E-Commerce): an online store in ASP.NET Core MVC. C#.
-- [TCMB-Currency-Converter](https://github.com/volkanculhaci/TCMB-Currency-Converter): converts currencies with Turkish Central Bank rates. C#.
+**Field operations platform.** Patrols, site inspections, HR and recruitment for security companies. Managers use a web panel, teams in the field use an Android app.
+<br><sub>Next.js · TypeScript · PostgreSQL · Kotlin</sub>
+
+**Online store with its own back office.** Orders, stock movements, returns and card payments share one database, so the shop and the warehouse see the same numbers.
+<br><sub>Next.js · TypeScript · PostgreSQL · iyzico</sub>
+
+**Habit and focus app.** Habit tracking, to-dos and a Pomodoro timer for iOS and Android.
+<br><sub>React Native · Expo · Firebase</sub>
+
+## Activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img src="assets/activity-light.svg" width="100%" alt="Running total of my GitHub contributions over the last 12 months, private repositories included, and lines of private code by language. TypeScript is the largest, followed by SQL.">
+</picture>
 
 ## Get in touch
 
