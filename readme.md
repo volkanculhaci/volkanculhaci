@@ -1,46 +1,28 @@
-<!-- Header -->
+<img src="assets/hero.svg" width="100%" alt="Volkan Çulhacı, Senior ERP Consultant, industrial engineer and software developer in Türkiye. A pen draws the name beside an exploded view of an application: interface, server and data.">
 
-# Hi, I'm Volkan! 👋
+I'm a **Senior ERP Consultant** and industrial engineer. I also write software for the way companies actually work: field teams, stock, orders, project planning. Most of that code lives in private repositories, so here is what they add up to.
 
-I'm a passionate developer/industrial engineer based in Turkey with a love for all things tech. 
+<img src="assets/activity.svg" width="100%" alt="Running total of my GitHub contributions over the last 12 months, private repositories included.">
 
-## 🔧 Technologies & Tools
+<img src="assets/private-code.svg" width="100%" alt="Lines of code in my private repositories by language. TypeScript is the largest, followed by SQL and Kotlin.">
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" height="40" width="40" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML" height="40" width="40" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS" height="40" width="40" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" height="40" width="40" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dotnetcore/dotnetcore-original.svg" alt=".NET" height="40" width="40" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" height="40" width="40" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="MS SQL Server" height="40" width="40" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" height="40" width="40" />
-  <!-- Add more technologies here -->
-</p>
+## What I've been building in private
 
-Here are some of the technologies and tools I work with. I'm especially passionate about:
+| Project | What it does | Built with |
+| :-- | :-- | :-- |
+| **ERP go-live planner** | Gantt planning that reschedules itself around working hours and holidays, synced live between users | JavaScript, Supabase Realtime |
+| **Field operations platform** | Patrol tracking, site inspections, HR and recruitment for security companies, with a web panel and an Android app | Next.js, TypeScript, PostgreSQL, Supabase, Kotlin |
+| **Online store and back office** | Storefront, orders, stock movements, returns and card payments | Next.js, TypeScript, PostgreSQL, iyzico |
+| **Habit and focus app** | Habit tracking, to-dos and a Pomodoro timer for iOS and Android | React Native, Expo, Firebase |
 
-- **Web Development**: Crafting web applications with HTML, CSS, JavaScript, and ASP.NET Core.
-- **Data Science**: Leveraging Python for data analysis.
-- **Database Management**: Proficient in SQL (MySQL, MS SQL Server) and NoSQL (MongoDB).
-- **DevOps & Cloud**: Docker.
+The code is private, but I'm happy to walk you through any of it.
 
-<!--Kubernetes, AWS, and Azure for scalable deployments -->
-## 🌱 About Me
+## Open to read
 
-I'm on a continuous learning journey, exploring new technologies and striving for innovation. Currently, I'm diving deep into .Net Core MVC. When I'm not coding, you can find me in Arctrus.
+- [discounts-web-scraper](https://github.com/volkanculhaci/discounts-web-scraper): finds discounts across several shops and sends them to a Telegram channel. Python, MongoDB.
+- [.Net_Core_MVC6_E-Commerce](https://github.com/volkanculhaci/.Net_Core_MVC6_E-Commerce): an online store in ASP.NET Core MVC. C#.
+- [TCMB-Currency-Converter](https://github.com/volkanculhaci/TCMB-Currency-Converter): converts currencies with Turkish Central Bank rates. C#.
 
-## 📚 Blog & Portfolio
+## Get in touch
 
-I occasionally share my thoughts and projects on my [Blog](https://medium.com/@volkanculhaci). Check it out to see what I've been up to!
-
-## 💬 Let's Connect!
-
-Feel free to connect with me on:
-
-- [GitHub](https://github.com/volkanculhaci)
-- [LinkedIn](https://www.linkedin.com/in/volkanculhaci/)
-
-I'm open to collaborations, discussions, and new opportunities!
-
-<!-- Footer -->
+[LinkedIn](https://www.linkedin.com/in/volkanculhaci/) · [Medium](https://medium.com/@volkanculhaci)
