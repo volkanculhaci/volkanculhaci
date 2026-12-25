@@ -6,7 +6,7 @@ I'm a **Senior ERP Consultant** and industrial engineer in Türkiye, with a mast
 
 - **CaniasERP, 3 years** and **SAP, 1 year**
 - **20+ projects**, 3 of them taken through go-live
-- **Industries:** defence, hydraulic cylinder manufacturing, automotive
+- **Industries:** defence, metal manufacturing, automotive
 
 ## Software I've built
 
