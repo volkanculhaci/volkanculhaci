@@ -1,6 +1,6 @@
-<img src="assets/hero.svg" width="100%" alt="Volkan Çulhacı, Senior ERP Consultant. CaniasERP 3 years, SAP 1 year, 3 go-lives, 20+ projects.">
+<img src="assets/hero.svg" width="100%" alt="Volkan Çulhacı, Senior ERP Consultant. CaniasERP 3 years, SAP 1 year, 3 go-lives, 20+ projects. Master's degree in Software Engineering.">
 
-I'm a **Senior ERP Consultant** and industrial engineer in Türkiye. I work with manufacturers on CaniasERP and SAP, and I build web and mobile software for the way companies actually run.
+I'm a **Senior ERP Consultant** and industrial engineer in Türkiye, with a master's degree in Software Engineering. I work with manufacturers on CaniasERP and SAP, and I build web and mobile software for the way companies actually run.
 
 ## ERP experience
 

@@ -164,8 +164,9 @@ def hero():
                ".dn{animation:dn 2.2s linear infinite}.up{animation:dn 2.2s linear infinite reverse}"
                "@keyframes dn{from{transform:translateY(0)}to{transform:translateY(48px)}}")
 
-    cells = [("CaniasERP", "3 years", 0), ("SAP", "1 year", 250),
-             ("Go-lives", "3", 440), ("Projects", "20+", 640)]
+    cells = [("CaniasERP", "3 years", 0), ("SAP", "1 year", 190),
+             ("Go-lives", "3", 320), ("Projects", "20+", 440),
+             ("Master's degree", "Software Engineering", 574)]
     y0 = 376
     block = f'<path d="M0 {y0}H{W}V430a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" fill="{DEEP}"/><path d="M0 {y0}H{W}" stroke="#fff" stroke-opacity=".5"/>'
     for a, b, x in cells:
@@ -181,7 +182,7 @@ def hero():
             + f'<g class="pen"><circle r="15" fill="{PEN}" fill-opacity=".25"/><circle r="7" fill="{PEN}"/></g>')
     return sheet(W, H, "Volkan Çulhacı",
                  "Senior ERP Consultant, industrial engineer and software developer in Türkiye. A pen draws the name next to an "
-                 "exploded view of the work: process, ERP and software. CaniasERP 3 years, SAP 1 year, 3 go-lives, 20+ projects.", "".join(css), body)
+                 "exploded view of the work: process, ERP and software. CaniasERP 3 years, SAP 1 year, 3 go-lives, 20+ projects. Master's degree in Software Engineering.", "".join(css), body)
 
 
 # ---------- 2. activity and languages, on a transparent ground ----------
